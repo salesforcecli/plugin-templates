@@ -1,3 +1,9 @@
+## [57.8.1](https://github.com/salesforcecli/plugin-templates/compare/57.8.0...57.8.1) (2026-11-29)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/templates from 66.21.1 to 66.21.3 ([74eec62](https://github.com/salesforcecli/plugin-templates/commit/74eec62dfc64276cc1a2001e623b5187c4a076eb))
+
 # [57.8.0](https://github.com/salesforcecli/plugin-templates/compare/57.7.5...57.8.0) (2026-11-23)
 
 ### Features
