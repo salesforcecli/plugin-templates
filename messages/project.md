@@ -123,11 +123,3 @@ Language of the compute app. Required when you specify the compute template.
 # flags.compute-language.description
 
 Choose "node" for a Node.js app or "python" for a Python app. This flag is valid only with the compute template and has no default value.
-
-# ComputeLanguageRequired
-
-The compute template requires the --compute-language flag. Specify one of: node, python.
-
-# ComputeLanguageRequiresComputeTemplate
-
-The --compute-language flag is valid only with --template compute.

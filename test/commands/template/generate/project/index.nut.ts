@@ -628,7 +628,7 @@ describe('template generate project:', () => {
 
     it('should throw error when the compute template is used without compute-language', () => {
       const stderr = execCmd('template generate project --name foo --template compute').shellOutput.stderr;
-      expect(stderr).to.contain(projectMessages.getMessage('ComputeLanguageRequired'));
+      expect(stderr).to.contain('All of the following must be provided when using --template: --compute-language');
     });
 
     it('should throw error for invalid compute-language value', () => {
@@ -641,7 +641,7 @@ describe('template generate project:', () => {
     it('should throw error when compute-language is used with another template', () => {
       const stderr = execCmd('template generate project --name foo --template empty --compute-language node')
         .shellOutput.stderr;
-      expect(stderr).to.contain(projectMessages.getMessage('ComputeLanguageRequiresComputeTemplate'));
+      expect(stderr).to.contain('--template=empty cannot also be provided when using --compute-language');
     });
 
     it('should throw error for invalid lwc-language value', () => {

@@ -55,6 +55,17 @@ export default class Project extends SfCommand<CreateOutput> {
         'agent',
         'compute',
       ] as const,
+      relationships: [
+        {
+          type: 'all',
+          flags: [
+            {
+              name: 'compute-language',
+              when: async (flags): Promise<boolean> => Promise.resolve(flags['template'] === 'compute'),
+            },
+          ],
+        },
+      ],
     })(),
     'output-dir': outputDirFlag,
     namespace: Flags.string({
@@ -93,6 +104,17 @@ export default class Project extends SfCommand<CreateOutput> {
       summary: messages.getMessage('flags.compute-language.summary'),
       description: messages.getMessage('flags.compute-language.description'),
       options: ['node', 'python'] as const,
+      relationships: [
+        {
+          type: 'none',
+          flags: [
+            {
+              name: 'template',
+              when: async (flags): Promise<boolean> => Promise.resolve(flags['template'] !== 'compute'),
+            },
+          ],
+        },
+      ],
     })(),
     loglevel,
     'api-version': Flags.orgApiVersion({
@@ -101,13 +123,6 @@ export default class Project extends SfCommand<CreateOutput> {
   };
   public async run(): Promise<CreateOutput> {
     const { flags } = await this.parse(Project);
-
-    if (flags.template === 'compute' && !flags['compute-language']) {
-      throw messages.createError('ComputeLanguageRequired');
-    }
-    if (flags.template !== 'compute' && flags['compute-language']) {
-      throw messages.createError('ComputeLanguageRequiresComputeTemplate');
-    }
 
     const flagsAsOptions: ProjectOptions = {
       projectname: flags.name,
