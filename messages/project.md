@@ -34,6 +34,10 @@ By default, the generated sfdx-project.json file sets the sourceApiVersion prope
 
   <%= config.bin %> <%= command.id %> --name mycompute --template compute --compute-language node
 
+- Generate a project that contains a Python compute app and its External Client App metadata:
+
+  <%= config.bin %> <%= command.id %> --name mycompute --template compute --compute-language python --compute-contact-email dev@example.com
+
 # flags.name.summary
 
 Name of the generated project.
@@ -74,7 +78,7 @@ The vueinternalapp and vueexternalapp templates provide Vue-based project scaffo
 
 The agent template provides project scaffolding for building Agentforce agents and includes a sample agent called Local Info Agent.
 
-The compute template provides a project that contains a starter compute app, named after the project, that runs on Heroku. You must also specify the language of the app with --compute-language.
+The compute template provides a project that contains a starter compute app, named after the project, that runs on Elastic Compute. You must also specify the language of the app with --compute-language. To also generate the External Client App metadata that the app needs, specify --compute-contact-email.
 
 # flags.namespace.summary
 
@@ -123,3 +127,15 @@ Language of the compute app. Required when you specify the compute template.
 # flags.compute-language.description
 
 Choose "node" for a Node.js app or "python" for a Python app. This flag is valid only with the compute template and has no default value.
+
+# flags.compute-contact-email.summary
+
+Contact email for the External Client App of the compute app. Valid only with the compute template.
+
+# flags.compute-contact-email.description
+
+When you specify this flag, the project also contains the External Client App metadata files that the compute app needs to call back into your org, with this email as the contact. Without it, those files aren't generated.
+
+# ComputeLanguageRequiresComputeTemplate
+
+--compute-language is valid only with --template compute.

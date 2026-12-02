@@ -407,6 +407,18 @@ describe('template generate project:', () => {
       });
     });
 
+    it('should create the External Client App files when a compute contact email is given', () => {
+      const projectName = 'ComputeEcaApp';
+      execCmd(
+        `template generate project --name ${projectName} --template compute --compute-language node --compute-contact-email dev@example.com`,
+        { ensureExitCode: 0 }
+      );
+      const source = path.join(session.project.dir, projectName, 'force-app', 'main', 'default');
+      const ecaPath = path.join(source, 'externalClientApps', `${projectName}.eca-meta.xml`);
+      assert.file([ecaPath]);
+      assert.fileContent(ecaPath, '<contactEmail>dev@example.com</contactEmail>');
+    });
+
     it('should create project with agent template', () => {
       execCmd('template generate project --projectname agent1 --template agent --manifest', {
         ensureExitCode: 0,
@@ -642,6 +654,24 @@ describe('template generate project:', () => {
       const stderr = execCmd('template generate project --name foo --template empty --compute-language node')
         .shellOutput.stderr;
       expect(stderr).to.contain('--template=empty cannot also be provided when using --compute-language');
+    });
+
+    it('should throw error when compute-language is used without a template', () => {
+      const stderr = execCmd('template generate project --name foo --compute-language node').shellOutput.stderr;
+      expect(stderr).to.contain(projectMessages.getMessage('ComputeLanguageRequiresComputeTemplate'));
+    });
+
+    it('should throw error when compute-contact-email is used with another template', () => {
+      const stderr = execCmd('template generate project --name foo --template empty --compute-contact-email a@b.co')
+        .shellOutput.stderr;
+      expect(stderr).to.contain('--template=empty cannot also be provided when using --compute-contact-email');
+    });
+
+    it('should throw error for an invalid compute-contact-email value', () => {
+      const stderr = execCmd(
+        'template generate project --name foo --template compute --compute-language node --compute-contact-email nope'
+      ).shellOutput.stderr;
+      expect(stderr).to.contain('Invalid computeContactEmail value');
     });
 
     it('should throw error for invalid lwc-language value', () => {
