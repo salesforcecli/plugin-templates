@@ -1,3 +1,9 @@
+# [57.9.0](https://github.com/salesforcecli/plugin-templates/compare/57.8.1...57.9.0) (2026-12-04)
+
+### Features
+
+- add compute template and --compute-language to template generate project ([#1111](https://github.com/salesforcecli/plugin-templates/issues/1111)) ([bee25d3](https://github.com/salesforcecli/plugin-templates/commit/bee25d3c384d593bd7c9dd02a535bb41d06c9c47))
+
 ## [57.8.1](https://github.com/salesforcecli/plugin-templates/compare/57.8.0...57.8.1) (2026-11-29)
 
 ### Bug Fixes
