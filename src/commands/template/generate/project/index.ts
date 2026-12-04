@@ -53,7 +53,19 @@ export default class Project extends SfCommand<CreateOutput> {
         'vueinternalapp',
         'vueexternalapp',
         'agent',
+        'compute',
       ] as const,
+      relationships: [
+        {
+          type: 'all',
+          flags: [
+            {
+              name: 'compute-language',
+              when: async (flags): Promise<boolean> => Promise.resolve(flags['template'] === 'compute'),
+            },
+          ],
+        },
+      ],
     })(),
     'output-dir': outputDirFlag,
     namespace: Flags.string({
@@ -88,6 +100,37 @@ export default class Project extends SfCommand<CreateOutput> {
       description: messages.getMessage('flags.lwc-language.description'),
       options: ['javascript', 'typescript'] as const,
     })(),
+    'compute-language': Flags.option({
+      summary: messages.getMessage('flags.compute-language.summary'),
+      description: messages.getMessage('flags.compute-language.description'),
+      options: ['node', 'python'] as const,
+      relationships: [
+        {
+          type: 'none',
+          flags: [
+            {
+              name: 'template',
+              when: async (flags): Promise<boolean> => Promise.resolve(flags['template'] !== 'compute'),
+            },
+          ],
+        },
+      ],
+    })(),
+    'compute-contact-email': Flags.string({
+      summary: messages.getMessage('flags.compute-contact-email.summary'),
+      description: messages.getMessage('flags.compute-contact-email.description'),
+      relationships: [
+        {
+          type: 'none',
+          flags: [
+            {
+              name: 'template',
+              when: async (flags): Promise<boolean> => Promise.resolve(flags['template'] !== 'compute'),
+            },
+          ],
+        },
+      ],
+    }),
     loglevel,
     'api-version': Flags.orgApiVersion({
       summary: messages.getMessage('flags.api-version.summary'),
@@ -110,6 +153,20 @@ export default class Project extends SfCommand<CreateOutput> {
 
     if (flags['lwc-language']) {
       flagsAsOptions.lwcLanguage = flags['lwc-language'];
+    }
+
+    // oclif skips relationship checks for flags that are set from a default, so --template falling back to
+    // "standard" would otherwise let --compute-language through and silently drop it
+    if (flags['compute-language'] && flags.template !== 'compute') {
+      throw messages.createError('ComputeLanguageRequiresComputeTemplate');
+    }
+
+    if (flags['compute-language']) {
+      flagsAsOptions.computeLanguage = flags['compute-language'];
+    }
+
+    if (flags['compute-contact-email']) {
+      flagsAsOptions.computeContactEmail = flags['compute-contact-email'];
     }
 
     void Lifecycle.getInstance().emitTelemetry({ eventName: 'project_template_flag_value', template: flags.template });

@@ -1501,12 +1501,11 @@
     cli-progress "^3.12.0"
     terminal-link "^3.0.0"
 
-"@salesforce/templates@^66.21.3":
-  version "66.21.3"
-  resolved "https://registry.yarnpkg.com/@salesforce/templates/-/templates-66.21.3.tgz#20ecafa7a33749399cf7538c33ac08bd67bdbd41"
-  integrity sha512-7lAXR8ZCKzULrmuMSeHvLTyqpOug79gcKsfq+SChVdzy8aLQ4V+Qbd++NornpjAiRshDhwfUAN+eVlu6em02wg==
+"@salesforce/templates@^66.22.0":
+  version "66.22.0"
+  resolved "https://registry.yarnpkg.com/@salesforce/templates/-/templates-66.22.0.tgz#59bdf0e84aa193f81d0b997390147d50e53a9eaa"
+  integrity sha512-/h4gjfQvBGfOaLTxmPZwIpYlnATGK9HMZKWmrPzFAWnWX++psKjzgULjR2d4ZIEz57DYN028iyphRuZ8crzmRg==
   dependencies:
-    "@salesforce/kit" "^4.0.10"
     ejs "^3.1.10"
     got "^11.8.6"
     hpagent "^1.2.0"
