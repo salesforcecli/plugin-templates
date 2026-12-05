@@ -1,3 +1,9 @@
+## [57.9.1](https://github.com/salesforcecli/plugin-templates/compare/57.9.0...57.9.1) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([e946e1d](https://github.com/salesforcecli/plugin-templates/commit/e946e1d701ff73fa03f8098e21ea5c09b1690784))
+
 # [57.9.0](https://github.com/salesforcecli/plugin-templates/compare/57.8.1...57.9.0) (2026-12-04)
 
 ### Features
