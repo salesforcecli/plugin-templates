@@ -1,3 +1,9 @@
+## [57.9.2](https://github.com/salesforcecli/plugin-templates/compare/57.9.1...57.9.2) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump websocket-driver from 0.8.0 to 0.8.3 ([a20ce52](https://github.com/salesforcecli/plugin-templates/commit/a20ce526cf7508539a27ed739d99964fcc2e2111))
+
 ## [57.9.1](https://github.com/salesforcecli/plugin-templates/compare/57.9.0...57.9.1) (2026-12-05)
 
 ### Bug Fixes
