@@ -17,7 +17,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { expect } from 'chai';
 import { TestSession, execCmd } from '@salesforce/cli-plugins-testkit';
-import { nls } from '@salesforce/templates/lib/i18n/index.js';
+import { nls } from '@salesforce/templates';
 import assert from 'yeoman-assert';
 const UI_BUNDLES_DIR = 'uiBundles';
 
