@@ -1,3 +1,9 @@
+# [57.10.0](https://github.com/salesforcecli/plugin-templates/compare/57.9.2...57.10.0) (2026-12-08)
+
+### Features
+
+- add template generate compute to add a compute app to an existing project @W-25147385@ ([#1115](https://github.com/salesforcecli/plugin-templates/issues/1115)) ([29c1842](https://github.com/salesforcecli/plugin-templates/commit/29c18426bdca173536998c825a9073c99e5ce792))
+
 ## [57.9.2](https://github.com/salesforcecli/plugin-templates/compare/57.9.1...57.9.2) (2026-12-05)
 
 ### Bug Fixes

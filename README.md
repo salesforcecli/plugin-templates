@@ -110,6 +110,7 @@ Congrats, you are debugging!
 - [`sf template generate analytics template`](#sf-template-generate-analytics-template)
 - [`sf template generate apex class`](#sf-template-generate-apex-class)
 - [`sf template generate apex trigger`](#sf-template-generate-apex-trigger)
+- [`sf template generate compute`](#sf-template-generate-compute)
 - [`sf template generate digital-experience site`](#sf-template-generate-digital-experience-site)
 - [`sf template generate flexipage`](#sf-template-generate-flexipage)
 - [`sf template generate lightning-out`](#sf-template-generate-lightning-out)
@@ -167,7 +168,7 @@ FLAG DESCRIPTIONS
     directory.
 ```
 
-_See code: [src/commands/template/generate/analytics/template.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/analytics/template.ts)_
+_See code: [src/commands/template/generate/analytics/template.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/analytics/template.ts)_
 
 ## `sf template generate apex class`
 
@@ -229,7 +230,7 @@ FLAG DESCRIPTIONS
     Supplied parameter values or default values are filled into a copy of the template.
 ```
 
-_See code: [src/commands/template/generate/apex/class.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/apex/class.ts)_
+_See code: [src/commands/template/generate/apex/class.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/apex/class.ts)_
 
 ## `sf template generate apex trigger`
 
@@ -299,7 +300,76 @@ FLAG DESCRIPTIONS
     Supplied parameter values or default values are filled into a copy of the template.
 ```
 
-_See code: [src/commands/template/generate/apex/trigger.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/apex/trigger.ts)_
+_See code: [src/commands/template/generate/apex/trigger.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/apex/trigger.ts)_
+
+## `sf template generate compute`
+
+Generate a compute app in an existing project.
+
+```
+USAGE
+  $ sf template generate compute -n <value> --compute-language node|python [--json] [--flags-dir <value>]
+    [--compute-contact-email <value>] [-d <value>]
+
+FLAGS
+  -d, --output-dir=<value>             [default: .] Directory for saving the created files.
+  -n, --name=<value>                   (required) Name of the generated compute app.
+      --compute-contact-email=<value>  Contact email for the External Client App of the compute app.
+      --compute-language=<option>      (required) Language of the compute app.
+                                       <options: node|python>
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Generate a compute app in an existing project.
+
+  Generates a starter compute app, which runs on Elastic Compute, in the specified directory or the current working
+  directory. Compute apps must be contained in a parent directory called "computeApps" in your package directory. Either
+  run this command from an existing directory of this name, or use the --output-dir flag to create one or point to an
+  existing one.
+
+  The command also adds the build and dependency folders of compute apps to the .forceignore file at the root of your
+  project. To also generate the External Client App metadata that the app needs to call back into your org, specify
+  --compute-contact-email.
+
+  To create a new project that already contains a compute app, use "template generate project --template compute"
+  instead.
+
+EXAMPLES
+  Generate a Node.js compute app called "mycompute" in the "computeApps" directory of your default package directory:
+
+    $ sf template generate compute --name mycompute --compute-language node --output-dir \
+      force-app/main/default/computeApps
+
+  Generate a Python compute app and its External Client App metadata:
+
+    $ sf template generate compute --name mycompute --compute-language python --compute-contact-email \
+      dev@example.com --output-dir force-app/main/default/computeApps
+
+FLAG DESCRIPTIONS
+  -d, --output-dir=<value>  Directory for saving the created files.
+
+    The location can be an absolute path or relative to the current working directory. The default is the current
+    directory.
+
+  -n, --name=<value>  Name of the generated compute app.
+
+    This name can contain only underscores and alphanumeric characters, and must be unique in your project. It must
+    begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores.
+
+  --compute-contact-email=<value>  Contact email for the External Client App of the compute app.
+
+    When you specify this flag, the External Client App metadata files that the compute app needs to call back into your
+    org are also generated, with this email as the contact. Without it, those files aren't generated.
+
+  --compute-language=node|python  Language of the compute app.
+
+    Choose "node" for a Node.js app or "python" for a Python app.
+```
+
+_See code: [src/commands/template/generate/compute/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/compute/index.ts)_
 
 ## `sf template generate digital-experience site`
 
@@ -353,7 +423,7 @@ FLAG DESCRIPTIONS
     project, defaults to the current directory.
 ```
 
-_See code: [src/commands/template/generate/digital-experience/site.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/digital-experience/site.ts)_
+_See code: [src/commands/template/generate/digital-experience/site.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/digital-experience/site.ts)_
 
 ## `sf template generate flexipage`
 
@@ -435,7 +505,7 @@ FLAG DESCRIPTIONS
     'Custom_Object__c'. This sets the `sobjectType` field in the FlexiPage metadata.
 ```
 
-_See code: [src/commands/template/generate/flexipage/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/flexipage/index.ts)_
+_See code: [src/commands/template/generate/flexipage/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/flexipage/index.ts)_
 
 ## `sf template generate lightning-out`
 
@@ -546,7 +616,7 @@ FLAG DESCRIPTIONS
     below 69.0, because deploying a CLWR app without a site at 69.0 or later removes the app's existing site link.
 ```
 
-_See code: [src/commands/template/generate/lightning-out/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/lightning-out/index.ts)_
+_See code: [src/commands/template/generate/lightning-out/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/lightning-out/index.ts)_
 
 ## `sf template generate lightning app`
 
@@ -604,7 +674,7 @@ FLAG DESCRIPTIONS
     field in the DX project's "sfdx-project.json" file.
 ```
 
-_See code: [src/commands/template/generate/lightning/app.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/lightning/app.ts)_
+_See code: [src/commands/template/generate/lightning/app.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/lightning/app.ts)_
 
 ## `sf template generate lightning component`
 
@@ -681,7 +751,7 @@ FLAG DESCRIPTIONS
     field in the DX project's "sfdx-project.json" file.
 ```
 
-_See code: [src/commands/template/generate/lightning/component.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/lightning/component.ts)_
+_See code: [src/commands/template/generate/lightning/component.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/lightning/component.ts)_
 
 ## `sf template generate lightning event`
 
@@ -739,7 +809,7 @@ FLAG DESCRIPTIONS
     field in the DX project's "sfdx-project.json" file.
 ```
 
-_See code: [src/commands/template/generate/lightning/event.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/lightning/event.ts)_
+_See code: [src/commands/template/generate/lightning/event.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/lightning/event.ts)_
 
 ## `sf template generate lightning interface`
 
@@ -797,7 +867,7 @@ FLAG DESCRIPTIONS
     field in the DX project's "sfdx-project.json" file.
 ```
 
-_See code: [src/commands/template/generate/lightning/interface.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/lightning/interface.ts)_
+_See code: [src/commands/template/generate/lightning/interface.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/lightning/interface.ts)_
 
 ## `sf template generate lightning test`
 
@@ -855,7 +925,7 @@ FLAG DESCRIPTIONS
     field in the DX project's "sfdx-project.json" file.
 ```
 
-_See code: [src/commands/template/generate/lightning/test.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/lightning/test.ts)_
+_See code: [src/commands/template/generate/lightning/test.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/lightning/test.ts)_
 
 ## `sf template generate project`
 
@@ -1020,7 +1090,7 @@ FLAG DESCRIPTIONS
     server-side type stripping.
 ```
 
-_See code: [src/commands/template/generate/project/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/project/index.ts)_
+_See code: [src/commands/template/generate/project/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/project/index.ts)_
 
 ## `sf template generate static-resource`
 
@@ -1083,7 +1153,7 @@ FLAG DESCRIPTIONS
     etc.
 ```
 
-_See code: [src/commands/template/generate/static-resource/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/static-resource/index.ts)_
+_See code: [src/commands/template/generate/static-resource/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/static-resource/index.ts)_
 
 ## `sf template generate ui-bundle`
 
@@ -1178,7 +1248,7 @@ FLAG DESCRIPTIONS
     Supplied parameter values or default values are filled into a copy of the template.
 ```
 
-_See code: [src/commands/template/generate/ui-bundle/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/ui-bundle/index.ts)_
+_See code: [src/commands/template/generate/ui-bundle/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/ui-bundle/index.ts)_
 
 ## `sf template generate ui-embedding`
 
@@ -1257,7 +1327,7 @@ FLAG DESCRIPTIONS
     (announced by screen readers).
 ```
 
-_See code: [src/commands/template/generate/ui-embedding/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/ui-embedding/index.ts)_
+_See code: [src/commands/template/generate/ui-embedding/index.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/ui-embedding/index.ts)_
 
 ## `sf template generate visualforce component`
 
@@ -1314,7 +1384,7 @@ FLAG DESCRIPTIONS
     Supplied parameter values or default values are filled into a copy of the template.
 ```
 
-_See code: [src/commands/template/generate/visualforce/component.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/visualforce/component.ts)_
+_See code: [src/commands/template/generate/visualforce/component.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/visualforce/component.ts)_
 
 ## `sf template generate visualforce page`
 
@@ -1365,6 +1435,6 @@ FLAG DESCRIPTIONS
     The name can be up to 40 characters and must start with a letter.
 ```
 
-_See code: [src/commands/template/generate/visualforce/page.ts](https://github.com/salesforcecli/plugin-templates/blob/57.9.2/src/commands/template/generate/visualforce/page.ts)_
+_See code: [src/commands/template/generate/visualforce/page.ts](https://github.com/salesforcecli/plugin-templates/blob/57.10.0/src/commands/template/generate/visualforce/page.ts)_
 
 <!-- commandsstop -->
