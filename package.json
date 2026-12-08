@@ -1,7 +1,7 @@
 {
   "name": "@salesforce/plugin-templates",
   "description": "Commands to create metadata from a default or custom template",
-  "version": "57.9.0",
+  "version": "57.9.2",
   "author": "Salesforce",
   "bugs": "https://github.com/salesforcecli/plugin-templates/issues",
   "enableO11y": true,
@@ -9,20 +9,20 @@
   "dependencies": {
     "@salesforce/core": "^9.5.0",
     "@salesforce/sf-plugins-core": "^13.0.9",
-    "@salesforce/templates": "^66.22.0"
+    "@salesforce/templates": "^66.23.1"
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^6.0.13",
-    "@salesforce/cli-plugins-testkit": "^5.3.95",
+    "@salesforce/cli-plugins-testkit": "^5.3.96",
     "@salesforce/dev-scripts": "^15.0.1",
-    "@salesforce/plugin-command-reference": "^3.1.158",
+    "@salesforce/plugin-command-reference": "^3.1.163",
     "@types/chai": "^4.3.17",
     "@types/mocha": "^10.0.10",
     "@types/node": "^18",
     "@types/sinon": "^10.0.20",
     "@types/yeoman-assert": "^3.1.4",
-    "eslint": "^10.15.0",
-    "eslint-config-salesforce-typescript": "^7.0.6",
+    "eslint": "^10.16.0",
+    "eslint-config-salesforce-typescript": "^7.0.10",
     "eslint-plugin-sf-plugin": "^3.0.4",
     "oclif": "^5.0.2",
     "ts-node": "^10.9.2",
