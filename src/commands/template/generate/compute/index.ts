@@ -13,14 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import path from 'node:path';
 import { Flags, loglevel, SfCommand, Ux } from '@salesforce/sf-plugins-core';
 import { ComputeAppOptions, CreateOutput, TemplateType } from '@salesforce/templates';
-import { Messages } from '@salesforce/core';
-import { outputDirFlag } from '../../../../utils/flags.js';
+import { Messages, SfProject } from '@salesforce/core';
 import { getCustomTemplates, runGenerator } from '../../../../utils/templateCommand.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@salesforce/plugin-templates', 'compute');
+
+export const COMPUTE_APPS_DIR = 'computeApps';
+
 export default class Compute extends SfCommand<CreateOutput> {
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
@@ -42,9 +45,32 @@ export default class Compute extends SfCommand<CreateOutput> {
       summary: messages.getMessage('flags.compute-contact-email.summary'),
       description: messages.getMessage('flags.compute-contact-email.description'),
     }),
-    'output-dir': outputDirFlag,
+    'output-dir': Flags.string({
+      char: 'd',
+      summary: messages.getMessage('flags.output-dir.summary'),
+      description: messages.getMessage('flags.output-dir.description'),
+      deprecateAliases: true,
+      aliases: ['outputdir'],
+    }),
     loglevel,
   };
+
+  /**
+   * Compute apps, and the External Client App files next to them, belong in a "computeApps" folder of the
+   * default package directory. Returns that folder when run inside a project, or the current directory when
+   * already in a "computeApps" folder or outside a project.
+   */
+  private static async getDefaultOutputDir(): Promise<string> {
+    if (path.basename(process.cwd()) === COMPUTE_APPS_DIR) {
+      return '.';
+    }
+    try {
+      const project = await SfProject.resolve();
+      return path.join(project.getPath(), project.getDefaultPackage().path, 'main', 'default', COMPUTE_APPS_DIR);
+    } catch {
+      return '.';
+    }
+  }
 
   public async run(): Promise<CreateOutput> {
     const { flags } = await this.parse(Compute);
@@ -52,7 +78,7 @@ export default class Compute extends SfCommand<CreateOutput> {
     const flagsAsOptions: ComputeAppOptions = {
       appname: flags.name,
       computeLanguage: flags['compute-language'],
-      outputdir: flags['output-dir'],
+      outputdir: flags['output-dir'] ?? (await Compute.getDefaultOutputDir()),
     };
 
     if (flags['compute-contact-email']) {
