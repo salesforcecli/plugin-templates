@@ -19,8 +19,7 @@ import { OrgConfigProperties } from '@salesforce/core';
 import { TestSession, execCmd } from '@salesforce/cli-plugins-testkit';
 import assert from 'yeoman-assert';
 import { expect, config } from 'chai';
-import { CreateOutput } from '@salesforce/templates';
-import { nls } from '@salesforce/templates/lib/i18n/index.js';
+import { CreateOutput, nls } from '@salesforce/templates';
 
 config.truncateThreshold = 0;
 

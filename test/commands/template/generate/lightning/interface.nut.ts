@@ -18,7 +18,7 @@ import url from 'node:url';
 import { expect } from 'chai';
 import { TestSession, execCmd } from '@salesforce/cli-plugins-testkit';
 import { Messages } from '@salesforce/core';
-import { nls } from '@salesforce/templates/lib/i18n/index.js';
+import { nls } from '@salesforce/templates';
 import assert from 'yeoman-assert';
 
 Messages.importMessagesDirectory(path.dirname(url.fileURLToPath(import.meta.url)));
