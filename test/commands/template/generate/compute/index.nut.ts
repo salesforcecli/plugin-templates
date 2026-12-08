@@ -53,6 +53,34 @@ describe('template generate compute:', () => {
     });
   });
 
+  it('should default to the computeApps directory of the default package directory', () => {
+    const name = 'DefaultDirApp';
+    execCmd(`template generate compute --name ${name} --compute-language node`, { ensureExitCode: 0 });
+    assert.file([path.join(session.project.dir, appsDir, name, `${name}.computeApp-meta.xml`)]);
+    assert.noFile([path.join(session.project.dir, name)]);
+  });
+
+  it('should place the External Client App files in the project when no output directory is given', () => {
+    const name = 'DefaultDirEcaApp';
+    execCmd(
+      `template generate compute --name ${name} --compute-language node --compute-contact-email dev@example.com`,
+      { ensureExitCode: 0 }
+    );
+    assert.file([
+      path.join(session.project.dir, 'force-app', 'main', 'default', 'externalClientApps', `${name}.eca-meta.xml`),
+    ]);
+    assert.noFile([path.join(session.project.dir, '..', 'externalClientApps')]);
+  });
+
+  it('should create the app in the current directory when run from a computeApps directory', () => {
+    const name = 'InPlaceApp';
+    execCmd(`template generate compute --name ${name} --compute-language node`, {
+      ensureExitCode: 0,
+      cwd: path.join(session.project.dir, appsDir),
+    });
+    assert.file([path.join(session.project.dir, appsDir, name, `${name}.computeApp-meta.xml`)]);
+  });
+
   it('should add the compute ignore patterns to the project .forceignore', () => {
     assert.fileContent(path.join(session.project.dir, '.forceignore'), '.tap/');
     assert.fileContent(path.join(session.project.dir, '.forceignore'), '__pycache__/');
