@@ -1,3 +1,9 @@
+## [57.10.1](https://github.com/salesforcecli/plugin-templates/compare/57.10.0...57.10.1) (2026-12-08)
+
+### Bug Fixes
+
+- default template generate compute to the computeApps directory of the default package ([#1121](https://github.com/salesforcecli/plugin-templates/issues/1121)) ([b254a20](https://github.com/salesforcecli/plugin-templates/commit/b254a20a102e72e186eed1b47ebced4c16ec236c))
+
 # [57.10.0](https://github.com/salesforcecli/plugin-templates/compare/57.9.2...57.10.0) (2026-12-08)
 
 ### Features
