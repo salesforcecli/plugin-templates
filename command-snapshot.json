@@ -25,6 +25,14 @@
   },
   {
     "alias": [],
+    "command": "template:generate:compute",
+    "flagAliases": ["outputdir"],
+    "flagChars": ["d", "n"],
+    "flags": ["compute-contact-email", "compute-language", "flags-dir", "json", "loglevel", "name", "output-dir"],
+    "plugin": "@salesforce/plugin-templates"
+  },
+  {
+    "alias": [],
     "command": "template:generate:digital-experience:site",
     "flagAliases": [],
     "flagChars": ["d", "e", "n", "o", "p", "t"],
