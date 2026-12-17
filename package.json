@@ -46,6 +46,7 @@
     "/lib",
     "/messages",
     "/oclif.manifest.json",
+    "/scripts/bundle-sf.mjs",
     "yarn.lock"
   ],
   "oclif": {
@@ -110,6 +111,7 @@
   "repository": "salesforcecli/plugin-templates",
   "scripts": {
     "build": "wireit",
+    "bundle:sf": "node scripts/bundle-sf.mjs",
     "clean": "sf-clean",
     "clean-all": "sf-clean all",
     "compile": "wireit",
