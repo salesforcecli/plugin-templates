@@ -142,7 +142,9 @@ If you'd like to have your new template generator command specifically included 
 
 ## Local Development Guidance
 
-The CLI distribution build runs `npm run --silent bundle:sf` from a staged, installed copy of this plugin. Set `SF_ESBUILD_PATH` to the CLI's absolute resolved esbuild module path (if omitted, Node resolves `esbuild` normally). The recipe rewrites compiled command entry points in place and emits shared chunks outside `lib/commands` so oclif doesn't discover them as commands. Its stdout is JSON: `{"inlinedDependencies":[]}`. The Salesforce libraries, including the generator package that reads assets relative to its own files, remain installed. Run this only on a fresh staging copy, not before packing or publishing the plugin.
+The CLI distribution build runs `npm run --silent bundle:sf` from a staged, installed copy of this plugin. Set `SF_ESBUILD_PATH` to the CLI's absolute resolved esbuild module path (if omitted, Node resolves `esbuild` normally). The recipe rewrites compiled commands in place, puts shared chunks outside `lib/commands`, and copies built-in template assets to `lib/templates`. Run this only on a fresh staging copy, not before packing or publishing the plugin.
+
+Stdout is `{"inlinedDependencies":["@salesforce/templates"]}`. Remove that dependency from the staged plugin manifest, then prune packages no longer used anywhere in the CLI dependency tree, including Effect if no other package uses it. Keep `@salesforce/core` and `@salesforce/sf-plugins-core` installed.
 
 In order to get this all to work locally, you’ll need to do a few things:
 
