@@ -12,7 +12,7 @@
     "@salesforce/templates": "^67.1.1"
   },
   "devDependencies": {
-    "@oclif/plugin-command-snapshot": "^6.0.15",
+    "@oclif/plugin-command-snapshot": "^6.0.16",
     "@salesforce/cli-plugins-testkit": "^5.3.96",
     "@salesforce/dev-scripts": "^15.0.1",
     "@salesforce/plugin-command-reference": "^3.1.167",
