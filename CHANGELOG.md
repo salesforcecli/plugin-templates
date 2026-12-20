@@ -1,3 +1,9 @@
+## [57.10.5](https://github.com/salesforcecli/plugin-templates/compare/57.10.4...57.10.5) (2026-12-20)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/core from 9.6.6 to 9.8.3 ([7820fc0](https://github.com/salesforcecli/plugin-templates/commit/7820fc08a0dc8bd06993ea821b9f0610f6988ba9))
+
 ## [57.10.4](https://github.com/salesforcecli/plugin-templates/compare/57.10.3...57.10.4) (2026-12-17)
 
 ### Bug Fixes
