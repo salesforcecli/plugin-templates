@@ -74,16 +74,14 @@ export default class Compute extends SfCommand<CreateOutput> {
 
   public async run(): Promise<CreateOutput> {
     const { flags } = await this.parse(Compute);
+    const { 'compute-contact-email': computeContactEmail } = flags;
 
     const flagsAsOptions: ComputeAppOptions = {
       appname: flags.name,
       computeLanguage: flags['compute-language'],
       outputdir: flags['output-dir'] ?? (await Compute.getDefaultOutputDir()),
+      ...(computeContactEmail && { computeContactEmail }),
     };
-
-    if (flags['compute-contact-email']) {
-      flagsAsOptions.computeContactEmail = flags['compute-contact-email'];
-    }
 
     return runGenerator({
       templateType: TemplateType.ComputeApp,

@@ -104,6 +104,15 @@ describe('template generate compute:', () => {
     assert.fileContent(ecaPath, '<contactEmail>dev@example.com</contactEmail>');
   });
 
+  it('should skip External Client App files when the compute contact email is empty', () => {
+    const name = 'EmptyEmailApp';
+    execCmd(`template generate compute --name ${name} --compute-language node --compute-contact-email ''`, {
+      ensureExitCode: 0,
+    });
+    const source = path.join(session.project.dir, 'force-app', 'main', 'default');
+    assert.noFile(path.join(source, 'externalClientApps', `${name}.eca-meta.xml`));
+  });
+
   it('should not overwrite an existing compute app', () => {
     const name = 'ExistingApp';
     execCmd(`template generate compute --name ${name} --compute-language node --output-dir ${appsDir}`, {
