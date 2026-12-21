@@ -1,3 +1,9 @@
+## [57.10.6](https://github.com/salesforcecli/plugin-templates/compare/57.10.5...57.10.6) (2026-12-21)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/sf-plugins-core from 13.0.14 to 13.0.15 ([3ee06b0](https://github.com/salesforcecli/plugin-templates/commit/3ee06b027607ca1cfc46e7865b16234949394255))
+
 ## [57.10.5](https://github.com/salesforcecli/plugin-templates/compare/57.10.4...57.10.5) (2026-12-20)
 
 ### Bug Fixes
