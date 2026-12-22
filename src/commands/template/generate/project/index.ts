@@ -138,6 +138,17 @@ export default class Project extends SfCommand<CreateOutput> {
   };
   public async run(): Promise<CreateOutput> {
     const { flags } = await this.parse(Project);
+    const {
+      'lwc-language': lwcLanguage,
+      'compute-language': computeLanguage,
+      'compute-contact-email': computeContactEmail,
+    } = flags;
+
+    // oclif skips relationship checks for flags that are set from a default, so --template falling back to
+    // "standard" would otherwise let --compute-language through and silently drop it
+    if (computeLanguage && flags.template !== 'compute') {
+      throw messages.createError('ComputeLanguageRequiresComputeTemplate');
+    }
 
     const flagsAsOptions: ProjectOptions = {
       projectname: flags.name,
@@ -149,25 +160,10 @@ export default class Project extends SfCommand<CreateOutput> {
       ns: flags.namespace,
       defaultpackagedir: flags['default-package-dir'],
       apiversion: flags['api-version'],
+      ...(lwcLanguage && { lwcLanguage }),
+      ...(computeLanguage && { computeLanguage }),
+      ...(computeContactEmail && { computeContactEmail }),
     };
-
-    if (flags['lwc-language']) {
-      flagsAsOptions.lwcLanguage = flags['lwc-language'];
-    }
-
-    // oclif skips relationship checks for flags that are set from a default, so --template falling back to
-    // "standard" would otherwise let --compute-language through and silently drop it
-    if (flags['compute-language'] && flags.template !== 'compute') {
-      throw messages.createError('ComputeLanguageRequiresComputeTemplate');
-    }
-
-    if (flags['compute-language']) {
-      flagsAsOptions.computeLanguage = flags['compute-language'];
-    }
-
-    if (flags['compute-contact-email']) {
-      flagsAsOptions.computeContactEmail = flags['compute-contact-email'];
-    }
 
     void Lifecycle.getInstance().emitTelemetry({ eventName: 'project_template_flag_value', template: flags.template });
 

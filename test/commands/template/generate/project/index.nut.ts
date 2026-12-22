@@ -419,6 +419,16 @@ describe('template generate project:', () => {
       assert.fileContent(ecaPath, '<contactEmail>dev@example.com</contactEmail>');
     });
 
+    it('should skip External Client App files when the compute contact email is empty', () => {
+      const projectName = 'EmptyEmailProject';
+      execCmd(
+        `template generate project --name ${projectName} --template compute --compute-language node --compute-contact-email ""`,
+        { ensureExitCode: 0 }
+      );
+      const source = path.join(session.project.dir, projectName, 'force-app', 'main', 'default');
+      assert.noFile(path.join(source, 'externalClientApps'));
+    });
+
     it('should create project with agent template', () => {
       execCmd('template generate project --projectname agent1 --template agent --manifest', {
         ensureExitCode: 0,
