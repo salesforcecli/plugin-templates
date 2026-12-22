@@ -422,7 +422,7 @@ describe('template generate project:', () => {
     it('should skip External Client App files when the compute contact email is empty', () => {
       const projectName = 'EmptyEmailProject';
       execCmd(
-        `template generate project --name ${projectName} --template compute --compute-language node --compute-contact-email ''`,
+        `template generate project --name ${projectName} --template compute --compute-language node --compute-contact-email ""`,
         { ensureExitCode: 0 }
       );
       const source = path.join(session.project.dir, projectName, 'force-app', 'main', 'default');
