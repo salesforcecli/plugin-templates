@@ -1,3 +1,9 @@
+## [57.10.8](https://github.com/salesforcecli/plugin-templates/compare/57.10.7...57.10.8) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** bump js-yaml from 3.15.2 to 3.15.3 ([2c00a29](https://github.com/salesforcecli/plugin-templates/commit/2c00a29de7c6910d5dbe2781c10d140538005c74))
+
 ## [57.10.7](https://github.com/salesforcecli/plugin-templates/compare/57.10.6...57.10.7) (2027-01-01)
 
 ### Bug Fixes
